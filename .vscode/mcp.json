@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "context-hub": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["build/index.js"]
+    }
+  }
+}

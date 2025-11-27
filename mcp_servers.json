@@ -1,0 +1,185 @@
+{
+  "servers": [
+    {
+      "name": "filesystem",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/sampritidas/workspace/TypeScript/MCP_Spike"
+      ],
+      "enabled": true
+    },
+    {
+      "name": "memory",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
+      "enabled": true
+    },
+    {
+      "name": "everything",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-everything"],
+      "enabled": true
+    },
+    {
+      "name": "weather",
+      "command": "npx",
+      "args": ["-y", "mcp-weather-demo"],
+      "enabled": true
+    },
+    {
+      "name": "jiomart",
+      "command": "node",
+      "args": ["/Users/sampritidas/jiomart-ex/dist/index.js"],
+      "enabled": false,
+      "env": {
+        "JIOMART_API_KEY": "REALKEY"
+      }
+    }
+  ],
+  "oauthProviders": [
+    {
+      "name": "google",
+      "clientSecret": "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",
+      "refreshToken": "${GOOGLE_REFRESH_TOKEN}",
+      "tokenEndpoint": "https://oauth2.googleapis.com/token",
+      "scopes": ["https://www.googleapis.com/auth/drive.readonly"]
+    }
+  ],
+  "apis": [
+    {
+      "name": "google_custom_search",
+      "baseUrl": "https://www.googleapis.com/customsearch/v1",
+      "tools": [
+        {
+          "name": "google_search",
+          "description": "Search web via Google Custom Search API",
+          "method": "GET",
+          "path": "/",
+          "params": {
+            "query": {
+              "in": "query",
+              "type": "string",
+              "required": true,
+              "as": "q"
+            },
+            "num": {
+              "in": "query",
+              "type": "number",
+              "required": false,
+              "default": 5,
+              "as": "num"
+            }
+          },
+          "injectEnv": {
+            "GOOGLE_API_KEY": "key",
+            "GOOGLE_SEARCH_ENGINE_ID": "cx"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cat_facts",
+      "baseUrl": "https://catfact.ninja",
+      "tools": [
+        {
+          "name": "random_cat_fact",
+          "description": "Fetch a random cat fact",
+          "method": "GET",
+          "path": "/fact"
+        }
+      ]
+    },
+    {
+      "name": "open_meteo",
+      "baseUrl": "https://api.open-meteo.com/v1",
+      "tools": [
+        {
+          "name": "open_meteo_forecast",
+          "description": "Get current weather and hourly temperature for given coordinates",
+          "method": "GET",
+          "path": "/forecast",
+          "params": {
+            "lat": {
+              "in": "query",
+              "type": "number",
+              "required": true,
+              "as": "latitude"
+            },
+            "lon": {
+              "in": "query",
+              "type": "number",
+              "required": true,
+              "as": "longitude"
+            },
+            "hourly": {
+              "in": "query",
+              "type": "string",
+              "required": false,
+              "default": "temperature_2m"
+            },
+            "current_weather": {
+              "in": "query",
+              "type": "string",
+              "required": false,
+              "default": "true"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "openweathermap",
+      "baseUrl": "https://api.openweathermap.org/data/2.5",
+      "tools": [
+        {
+          "name": "openweather_current",
+          "description": "Get current weather data for a city",
+          "method": "GET",
+          "path": "/weather",
+          "params": {
+            "city": {
+              "in": "query",
+              "type": "string",
+              "required": true,
+              "as": "q"
+            },
+            "units": {
+              "in": "query",
+              "type": "string",
+              "required": false,
+              "default": "metric"
+            }
+          },
+          "injectEnv": {
+            "OPENWEATHER_API_KEY": "appid"
+          }
+        },
+        {
+          "name": "openweather_forecast",
+          "description": "Get 5-day weather forecast for a city",
+          "method": "GET",
+          "path": "/forecast",
+          "params": {
+            "city": {
+              "in": "query",
+              "type": "string",
+              "required": true,
+              "as": "q"
+            },
+            "units": {
+              "in": "query",
+              "type": "string",
+              "required": false,
+              "default": "metric"
+            }
+          },
+          "injectEnv": {
+            "OPENWEATHER_API_KEY": "appid"
+          }
+        }
+      ]
+    }
+  ]
+}
